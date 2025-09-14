@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional English for Instructional Designers - Lesson 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            min-height: 100vh;
+        }
+
+        .hero-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-header .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .meta-item strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .meta-item span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .navigation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .nav-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .nav-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .nav-card p {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #4f46e5;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .card-link:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .primary-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 2px solid #0891b2;
+        }
+
+        .primary-card .card-icon {
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+        }
+
+        .primary-card .card-link {
+            background: #0891b2;
+            color: white;
+            border-color: #0891b2;
+        }
+
+        .primary-card .card-link:hover {
+            background: #0e7490;
+            border-color: #0e7490;
+        }
+
+        .objectives-section {
+            background: #f8fafc;
+            padding: 3rem 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .objectives-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .objectives-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .objectives-header h2 {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .objective-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #4f46e5;
+        }
+
+        .objective-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .objective-card h4 {
+            color: #4f46e5;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-links {
+            background: #1f2937;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .quick-links h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .links-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            color: #93c5fd;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-link:hover {
+            background: #374151;
+            border-color: #93c5fd;
+        }
+
+        .timeline {
+            background: white;
+            padding: 3rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #1f2937;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-left: 2px solid #e5e7eb;
+            margin-left: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: #4f46e5;
+            border-radius: 50%;
+        }
+
+        .timeline-time {
+            background: #4f46e5;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .timeline-content h4 {
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-content p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-header .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .navigation-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+            
+            .lesson-meta {
+                gap: 1rem;
+            }
+            
+            .meta-item {
+                padding: 0.5rem 1rem;
+            }
+            
+            .links-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero-header">
+            <div class="hero-content">
+                <h1>📚 Lesson 2: eLearning Standards & Future Trends</h1>
+                <p class="subtitle">Professional English for Instructional Designers</p>
+                
+                <div class="lesson-meta">
+                    <div class="meta-item">
+                        <strong>⏱️ 90 minutes</strong>
+                        <span>Total Duration</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>🎯 5 Parts</strong>
+                        <span>Interactive Activities</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>💼 Professional</strong>
+                        <span>Real-world Focus</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>🚀 Advanced</strong>
+                        <span>B2-C1 Level</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="navigation-grid">
+            <div class="nav-card primary-card">
+                <div class="card-icon">📖</div>
+                <h3>Interactive Workbook</h3>
+                <p>Complete digital workbook with all lesson activities, quizzes, case studies, and assignments. Features auto-save, interactive elements, and professional design.</p>
+                <a href="profEnglishLesson2.html" class="card-link">
+                    Open Workbook →
+                </a>
+            </div>
+
+            <div class="nav-card">
+                <div class="card-icon">📊</div>
+                <h3>Homework Check Materials</h3>
+                <p>Vocabulary lightning round, comprehension quizzes, and critical analysis questions based on assigned reading about eLearning standards.</p>
+                <a href="#homework-check" class="card-link">
+                    View Section →
+                </a>
+            </div>
+
+            <div class="nav-card">
+                <div class="card-icon">🎬</div>
+                <h3>Video Analysis Guide</h3>
+                <p>Structured note-taking templates for analyzing 2024 eLearning trends video with pre/during/post viewing activities.</p>
+                <a href="#video-analysis" class="card-link">
+                    View Section →
+                </a>
+            </div>
+
+            <div class="nav-card">
+                <div class="card-icon">💼</div>
+                <h3>Case Study Workshop</h3>
+                <p>Three professional scenarios: MedTech Institute, GlobalCorp Training, and StartUp EdTech with consultation challenges.</p>
+                <a href="#case-studies" class="card-link">
+                    View Section →
+                </a>
+            </div>
+
+            <div class="nav-card">
+                <div class="card-icon">🎭</div>
+                <h3>Communication Lab</h3>
+                <p>Client consultation roleplay with professional phrases bank and three challenging client personality types.</p>
+                <a href="#communication-lab" class="card-link">
+                    View Section →
+                </a>
+            </div>
+
+            <div class="nav-card">
+                <div class="card-icon">🏠</div>
+                <h3>Homework Assignments</h3>
+                <p>Industry investigation tasks and professional glossary expansion with 8 new technical terms to research.</p>
+                <a href="#homework" class="card-link">
+                    View Section →
+                </a>
+            </div>
+        </div>
+
+        <section class="objectives-section">
+            <div class="objectives-container">
+                <div class="objectives-header">
+                    <h2>🎯 Learning Objectives</h2>
+                    <p>By the end of this lesson, students will be able to:</p>
+                </div>
+                
+                <div class="objectives-grid">
+                    <div class="objective-card">
+                        <div class="icon">📖</div>
+                        <h4>Comprehension Mastery</h4>
+                        <p>Demonstrate deep understanding of technical articles about SCORM, xAPI, and LTI standards</p>
+                    </div>
+                    
+                    <div class="objective-card">
+                        <div class="icon">🗣️</div>
+                        <h4>Professional Vocabulary</h4>
+                        <p>Use industry-specific terminology to compare and contrast different eLearning standards effectively</p>
+                    </div>
+                    
+                    <div class="objective-card">
+                        <div class="icon">🔮</div>
+                        <h4>Trend Analysis</h4>
+                        <p>Analyze future trends (AI, VR, microlearning) and their impact on instructional design practice</p>
+                    </div>
+                    
+                    <div class="objective-card">
+                        <div class="icon">💡</div>
+                        <h4>Evidence-Based Arguments</h4>
+                        <p>Present professional recommendations using evidence from research and industry sources</p>
+                    </div>
+                    
+                    <div class="objective-card">
+                        <div class="icon">👥</div>
+                        <h4>Professional Communication</h4>
+                        <p>Participate in client consultations using appropriate business register and technical explanations</p>
+                    </div>
+                    
+                    <div class="objective-card">
+                        <div class="icon">🎯</div>
+                        <h4>Practical Application</h4>
+                        <p>Apply knowledge to real-world scenarios through case study analysis and solution development</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <h3>⏰ Lesson Timeline</h3>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">0-20 min</div>
+                <div class="timeline-content">
+                    <h4>Part 1: Homework Check & Comprehension</h4>
+                    <p>Vocabulary lightning, T/F questions, critical analysis of assigned readings</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">20-45 min</div>
+                <div class="timeline-content">
+                    <h4>Part 2: Trend Analysis Through Video</h4>
+                    <p>Pre-viewing predictions, structured note-taking, post-viewing connections</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">45-75 min</div>
+                <div class="timeline-content">
+                    <h4>Part 3: Professional Scenario Workshop</h4>
+                    <p>Three case studies with expert groups, cross-pollination presentations</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">75-85 min</div>
+                <div class="timeline-content">
+                    <h4>Part 4: Professional Communication Lab</h4>
+                    <p>Client consultation roleplay with three challenging scenarios</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-time">85-90 min</div>
+                <div class="timeline-content">
+                    <h4>Part 5: Synthesis & Reflection</h4>
+                    <p>Professional development journal and lesson wrap-up</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-links">
+            <h3>🔗 Quick Access Links</h3>
+            <div class="links-container">
+                <a href="#" class="quick-link">📋 Teacher's Guide</a>
+                <a href="#" class="quick-link">📊 Assessment Rubric</a>
+                <a href="#" class="quick-link">🎥 Video Resources</a>
+                <a href="#" class="quick-link">📚 Reading Materials</a>
+                <a href="#" class="quick-link">💾 Downloads</a>
+                <a href="#" class="quick-link">📧 Contact Support</a>
+            </div>
+        </section>
+
+        <footer style="background: #f8fafc; padding: 2rem; text-align: center; color: #6b7280;">
+            <h4 style="margin-bottom: 1rem; color: #1f2937;">Professional English for Instructional Designers</h4>
+            <p>Lesson 2: eLearning Standards & Future Trends</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                🔄 Last Updated: <span id="current-date"></span> | 
+                👥 Course Level: B2-C1 | 
+                ⏱️ Duration: 90 minutes
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Set current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add entrance animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards for animation
+        document.querySelectorAll('.nav-card, .objective-card, .timeline-item').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Add click tracking
+        document.querySelectorAll('.card-link').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Navigation:', this.textContent.trim());
+            });
+        });
+
+        // Progress tracking
+        let sessionStartTime = Date.now();
+        
+        window.addEventListener('beforeunload', function() {
+            const sessionDuration = Math.round((Date.now() - sessionStartTime) / 1000);
+            console.log(`Session duration: ${sessionDuration} seconds`);
+        });
+    </script>
+</body>
+</html>

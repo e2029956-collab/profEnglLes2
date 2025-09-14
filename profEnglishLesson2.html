@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional English Workbook - eLearning Standards & Trends</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .objectives {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-left: 4px solid #4f46e5;
+            margin: 2rem;
+            border-radius: 8px;
+        }
+
+        .objectives h3 {
+            color: #4f46e5;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .objectives ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .objectives li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .objectives li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* TAB SYSTEM STYLES */
+        .tabs-container {
+            margin: 0 2rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 12px 12px 0 0;
+            overflow-x: auto;
+            padding: 0.5rem 0.5rem 0 0.5rem;
+            gap: 0.25rem;
+        }
+
+        .tab-button {
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .tab-button:hover {
+            background: rgba(79, 70, 229, 0.1);
+            color: #4f46e5;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #4f46e5;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 0 0 12px 12px;
+            min-height: 600px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tab-icon {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .tab-title h2 {
+            color: #1f2937;
+            font-size: 1.8rem;
+        }
+
+        .timer {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e5e7eb;
+            height: 4px;
+            border-radius: 2px;
+            margin: 0 2rem 2rem 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 2px;
+        }
+
+        /* Navigation Buttons */
+        .tab-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Activity Styles */
+        .activity-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .quiz-container {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"], 
+        .checkbox-item input[type="radio"] {
+            transform: scale(1.2);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-weight: 600;
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .case-study-header {
+            background: #10b981;
+            color: white;
+            padding: 0.75rem 1rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            border-radius: 10px 10px 0 0;
+            font-weight: bold;
+        }
+
+        .roleplay-card {
+            background: #fce7f3;
+            border: 2px solid #ec4899;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .phrases-bank {
+            background: #e0f2fe;
+            border-left: 4px solid #0891b2;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .phrases-bank h4 {
+            color: #0891b2;
+            margin-bottom: 1rem;
+        }
+
+        .phrases-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .phrase-item {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid #0891b2;
+        }
+
+        .reflection-box {
+            background: #f3e8ff;
+            border: 2px solid #8b5cf6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .homework-section {
+            background: #fef7cd;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .homework-header {
+            background: #f59e0b;
+            color: white;
+            padding: 0.75rem 1rem;
+            margin: -1.5rem -1.5rem 1rem -1.5rem;
+            border-radius: 10px 10px 0 0;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .notes-area {
+            background: #f9fafb;
+            border: 2px dashed #9ca3af;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .notes-area::before {
+            content: "✏️ Notes & Ideas";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #f9fafb;
+            padding: 0 0.5rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Tab completion indicators */
+        .tab-button .completion-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            margin-left: auto;
+        }
+
+        .tab-button.completed .completion-dot {
+            background: #10b981;
+        }
+
+        .tab-button.active .completion-dot {
+            background: #4f46e5;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 0;
+            }
+            
+            .tabs-container {
+                margin: 0 1rem;
+            }
+            
+            .tab-content {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tab-button {
+                min-width: 120px;
+                padding: 0.75rem 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .phrases-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .tabs-nav, .tab-navigation, .progress-container {
+                display: none;
+            }
+            
+            .tab-content {
+                display: block !important;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚀 Professional English Workbook</h1>
+            <p>eLearning Standards & Future Trends | Lesson 2</p>
+        </header>
+
+        <div class="objectives">
+            <h3>🎯 Learning Objectives</h3>
+            <ul>
+                <li>Demonstrate comprehension of technical articles about eLearning standards</li>
+                <li>Use professional vocabulary to compare and contrast different eLearning standards</li>
+                <li>Analyze future trends and their impact on instructional design</li>
+                <li>Present recommendations using evidence-based arguments</li>
+                <li>Participate in professional discussions using appropriate register</li>
+            </ul>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="tabs-container">
+            <nav class="tabs-nav">
+                <button class="tab-button active" data-tab="homework">
+                    📚 Homework Check
+                    <div class="completion-dot"></div>
+                </button>
+                <button class="tab-button" data-tab="video">
+                    🎬 Video Analysis
+                    <div class="completion-dot"></div>
+                </button>
+                <button class="tab-button" data-tab="workshop">
+                    💼 Case Studies
+                    <div class="completion-dot"></div>
+                </button>
+                <button class="tab-button" data-tab="communication">
+                    🎭 Communication Lab
+                    <div class="completion-dot"></div>
+                </button>
+                <button class="tab-button" data-tab="reflection">
+                    💭 Reflection
+                    <div class="completion-dot"></div>
+                </button>
+                <button class="tab-button" data-tab="assignments">
+                    🏠 Assignments
+                    <div class="completion-dot"></div>
+                </button>
+            </nav>
+
+            <!-- TAB 1: HOMEWORK CHECK -->
+            <div class="tab-content active" id="homework">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">📚</div>
+                        <h2>Homework Check & Comprehension</h2>
+                    </div>
+                    <div class="timer">⏱️ 20 minutes</div>
+                </div>
+
+                <div class="quiz-container">
+                    <h3>🧠 Round 1: Vocabulary Lightning</h3>
+                    <p><strong>Instructions:</strong> Match the terms with their definitions</p>
+                    
+                    <div class="quiz-question">
+                        <h4>1. Interoperability</h4>
+                        <input type="text" class="input-field" placeholder="Your definition here..." data-save="interop_def">
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>2. Learning Record Store (LRS)</h4>
+                        <input type="text" class="input-field" placeholder="Your definition here..." data-save="lrs_def">
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>3. Content Packaging</h4>
+                        <input type="text" class="input-field" placeholder="Your definition here..." data-save="content_def">
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>4. Single Sign-On (SSO)</h4>
+                        <input type="text" class="input-field" placeholder="Your definition here..." data-save="sso_def">
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>5. Manifest File</h4>
+                        <input type="text" class="input-field" placeholder="Your definition here..." data-save="manifest_def">
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>✅ Round 2: Standards Comprehension Check</h3>
+                    <p><strong>True/False + Justification:</strong> Circle T or F, then explain your reasoning</p>
+
+                    <div class="quiz-question">
+                        <h4>1. SCORM is the newest eLearning standard mentioned in the articles.</h4>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="radio" id="q1_true" name="q1" value="true" data-save="q1_answer">
+                                <label for="q1_true">True</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="q1_false" name="q1" value="false" data-save="q1_answer">
+                                <label for="q1_false">False</label>
+                            </div>
+                        </div>
+                        <textarea class="input-field" rows="3" placeholder="Explain your reasoning..." data-save="q1_explanation"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>2. xAPI can track offline learning activities.</h4>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="radio" id="q2_true" name="q2" value="true" data-save="q2_answer">
+                                <label for="q2_true">True</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="q2_false" name="q2" value="false" data-save="q2_answer">
+                                <label for="q2_false">False</label>
+                            </div>
+                        </div>
+                        <textarea class="input-field" rows="3" placeholder="Explain your reasoning..." data-save="q2_explanation"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>3. LTI is primarily used for content packaging.</h4>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="radio" id="q3_true" name="q3" value="true" data-save="q3_answer">
+                                <label for="q3_true">True</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="radio" id="q3_false" name="q3" value="false" data-save="q3_answer">
+                                <label for="q3_false">False</label>
+                            </div>
+                        </div>
+                        <textarea class="input-field" rows="3" placeholder="Explain your reasoning..." data-save="q3_explanation"></textarea>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🔍 Round 3: Critical Analysis Questions</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>1. Which standard would you recommend for a global university implementing VR training?</h4>
+                        <textarea class="input-field" rows="4" placeholder="Use evidence from the articles to justify your choice..." data-save="critical1"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>2. What does "future-proof" mean in the context of eLearning standards?</h4>
+                        <textarea class="input-field" rows="3" placeholder="Define and explain..." data-save="critical2"></textarea>
+                    </div>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" disabled>← Previous</button>
+                    <button class="nav-btn" onclick="nextTab()">Next: Video Analysis →</button>
+                </div>
+            </div>
+
+            <!-- TAB 2: VIDEO ANALYSIS -->
+            <div class="tab-content" id="video">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">🎬</div>
+                        <h2>Trend Analysis Through Video</h2>
+                    </div>
+                    <div class="timer">⏱️ 25 minutes</div>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🔮 Pre-Viewing: Trend Prediction</h3>
+                    <p>Based on your reading, what trends do you think will dominate eLearning in 2024?</p>
+                    <ol>
+                        <li><input type="text" class="input-field" placeholder="Prediction 1..." data-save="prediction1"></li>
+                        <li><input type="text" class="input-field" placeholder="Prediction 2..." data-save="prediction2"></li>
+                        <li><input type="text" class="input-field" placeholder="Prediction 3..." data-save="prediction3"></li>
+                    </ol>
+                </div>
+
+                <div class="table-container">
+                    <h3>📝 While-Viewing: Active Note-Taking</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Trend</th>
+                                <th>Definition</th>
+                                <th>Key Benefits</th>
+                                <th>Potential Challenges</th>
+                                <th>Connection to Standards</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>AI Integration</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="ai_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="ai_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="ai_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="ai_standards"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mobile Learning</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="mobile_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="mobile_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="mobile_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="mobile_standards"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Microlearning</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="micro_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="micro_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="micro_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="micro_standards"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Immersive Learning (VR/AR/XR)</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="immersive_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="immersive_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="immersive_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="immersive_standards"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gamification</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="gamification_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="gamification_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="gamification_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="gamification_standards"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Work-Based Learning</strong></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Definition..." data-save="workbased_def"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Benefits..." data-save="workbased_benefits"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Challenges..." data-save="workbased_challenges"></textarea></td>
+                                <td><textarea class="input-field" rows="2" placeholder="Standards connection..." data-save="workbased_standards"></textarea></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="activity-box">
+                    <h3>🔗 Post-Viewing: Critical Connections</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>1. Which trends directly relate to the standards you read about?</h4>
+                        <textarea class="input-field" rows="3" placeholder="Your analysis..." data-save="trends_relation"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>2. How might xAPI be particularly useful for tracking the trends mentioned?</h4>
+                        <textarea class="input-field" rows="3" placeholder="Your analysis..." data-save="xapi_usefulness"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>3. Which trend poses the biggest challenge for current LMS systems?</h4>
+                        <textarea class="input-field" rows="3" placeholder="Your analysis..." data-save="biggest_challenge"></textarea>
+                    </div>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" onclick="previousTab()">← Previous: Homework Check</button>
+                    <button class="nav-btn" onclick="nextTab()">Next: Case Studies →</button>
+                </div>
+            </div>
+
+            <!-- TAB 3: CASE STUDIES -->
+            <div class="tab-content" id="workshop">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">💼</div>
+                        <h2>Professional Scenario Workshop</h2>
+                    </div>
+                    <div class="timer">⏱️ 30 minutes</div>
+                </div>
+
+                <h3>💼 Case Study Challenge: "Future-Ready Learning Solutions"</h3>
+                <p><strong>Scenario:</strong> You are instructional design consultants. Choose ONE client and develop your solution:</p>
+
+                <div class="case-study">
+                    <div class="case-study-header">🏥 Group A: MedTech Institute 2025</div>
+                    <div class="quiz-question">
+                        <h4>Client Brief:</h4>
+                        <ul style="margin-left: 1rem;">
+                            <li>5,000 medical students across 3 countries</li>
+                            <li>Implementing VR surgical simulations</li>
+                            <li>Need to track micro-gestures and decision-making</li>
+                            <li>Budget: $2M over 2 years</li>
+                            <li>Must comply with medical education standards</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Your Recommended Standards:</h4>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="med_scorm" name="med_standards" value="scorm" data-save="med_scorm">
+                            <label for="med_scorm">SCORM</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="med_xapi" name="med_standards" value="xapi" data-save="med_xapi">
+                            <label for="med_xapi">xAPI</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="med_lti" name="med_standards" value="lti" data-save="med_lti">
+                            <label for="med_lti">LTI</label>
+                        </div>
+                    </div>
+
+                    <h4>Justification & Trend Integration:</h4>
+                    <textarea class="input-field" rows="5" placeholder="Explain your choice of standards and how 2024 trends will impact your solution..." data-save="med_justification"></textarea>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-header">🏢 Group B: GlobalCorp Training Revolution</div>
+                    <div class="quiz-question">
+                        <h4>Client Brief:</h4>
+                        <ul style="margin-left: 1rem;">
+                            <li>50,000 employees, 40 countries</li>
+                            <li>Transitioning from traditional compliance training</li>
+                            <li>Implementing AI-powered adaptive learning</li>
+                            <li>Mobile-first workforce (60% remote)</li>
+                            <li>Integration with existing HR systems required</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Your Recommended Standards:</h4>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="corp_scorm" name="corp_standards" value="scorm" data-save="corp_scorm">
+                            <label for="corp_scorm">SCORM</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="corp_xapi" name="corp_standards" value="xapi" data-save="corp_xapi">
+                            <label for="corp_xapi">xAPI</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="corp_lti" name="corp_standards" value="lti" data-save="corp_lti">
+                            <label for="corp_lti">LTI</label>
+                        </div>
+                    </div>
+
+                    <h4>Learning Architecture Design & Trend Integration:</h4>
+                    <textarea class="input-field" rows="5" placeholder="Design learning architecture using appropriate standards and explain trend integration..." data-save="corp_architecture"></textarea>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-header">🚀 Group C: StartUp EdTech "LearnAnywhere"</div>
+                    <div class="quiz-question">
+                        <h4>Client Brief:</h4>
+                        <ul style="margin-left: 1rem;">
+                            <li>Developing microlearning app for corporate clients</li>
+                            <li>AI-powered personalization</li>
+                            <li>Gamification features</li>
+                            <li>Need to integrate with 15+ different LMS platforms</li>
+                            <li>Targeting Series A funding</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Your Recommended Standards:</h4>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="startup_scorm" name="startup_standards" value="scorm" data-save="startup_scorm">
+                            <label for="startup_scorm">SCORM</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="startup_xapi" name="startup_standards" value="xapi" data-save="startup_xapi">
+                            <label for="startup_xapi">xAPI</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="startup_lti" name="startup_standards" value="lti" data-save="startup_lti">
+                            <label for="startup_lti">LTI</label>
+                        </div>
+                    </div>
+
+                    <h4>Technical Specification & Future-Proofing Strategy:</h4>
+                    <textarea class="input-field" rows="5" placeholder="Create technical specification using standards and future-proofing strategy..." data-save="startup_strategy"></textarea>
+                </div>
+
+                <div class="notes-area">
+                    <textarea class="input-field" rows="6" placeholder="Presentation preparation notes..." data-save="presentation_notes"></textarea>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" onclick="previousTab()">← Previous: Video Analysis</button>
+                    <button class="nav-btn" onclick="nextTab()">Next: Communication Lab →</button>
+                </div>
+            </div>
+
+            <!-- TAB 4: COMMUNICATION LAB -->
+            <div class="tab-content" id="communication">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">🎭</div>
+                        <h2>Professional Communication Lab</h2>
+                    </div>
+                    <div class="timer">⏱️ 10 minutes</div>
+                </div>
+
+                <h3>🎭 Client Consultation Roleplay</h3>
+
+                <div class="roleplay-card">
+                    <h4>Round 1: The Confused Client</h4>
+                    <p><strong>Client says:</strong> "I don't understand the difference between SCORM and xAPI. Which one is cheaper? Will my old courses still work?"</p>
+                    <p><strong>Your response:</strong></p>
+                    <textarea class="input-field" rows="4" placeholder="Practice explaining clearly without jargon, use analogies..." data-save="confused_client"></textarea>
+                </div>
+
+                <div class="roleplay-card">
+                    <h4>Round 2: The Technical Skeptic</h4>
+                    <p><strong>Client says:</strong> "These trends sound expensive and complicated. How do I know they're not just hype? What's the ROI?"</p>
+                    <p><strong>Your response:</strong></p>
+                    <textarea class="input-field" rows="4" placeholder="Present evidence-based arguments, address concerns professionally..." data-save="skeptic_client"></textarea>
+                </div>
+
+                <div class="roleplay-card">
+                    <h4>Round 3: The Future-Focused Innovator</h4>
+                    <p><strong>Client says:</strong> "I want cutting-edge everything! AI, VR, blockchain for learning - what should we implement first?"</p>
+                    <p><strong>Your response:</strong></p>
+                    <textarea class="input-field" rows="4" placeholder="Prioritize recommendations, balance innovation with practicality..." data-save="innovator_client"></textarea>
+                </div>
+
+                <div class="phrases-bank">
+                    <h4>🗣️ Professional Phrases Bank</h4>
+                    <p>Practice using these phrases in your roleplay:</p>
+                    <div class="phrases-list">
+                        <div class="phrase-item">"Based on current industry data..."</div>
+                        <div class="phrase-item">"The key consideration for your context is..."</div>
+                        <div class="phrase-item">"Let me clarify the distinction between..."</div>
+                        <div class="phrase-item">"From a cost-benefit perspective..."</div>
+                        <div class="phrase-item">"Looking at scalability and future needs..."</div>
+                        <div class="phrase-item">"The main difference between X and Y is..."</div>
+                        <div class="phrase-item">"Think of it this way..."</div>
+                        <div class="phrase-item">"In practical terms, this means..."</div>
+                    </div>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" onclick="previousTab()">← Previous: Case Studies</button>
+                    <button class="nav-btn" onclick="nextTab()">Next: Reflection →</button>
+                </div>
+            </div>
+
+            <!-- TAB 5: REFLECTION -->
+            <div class="tab-content" id="reflection">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">💭</div>
+                        <h2>Synthesis & Reflection</h2>
+                    </div>
+                    <div class="timer">⏱️ 5 minutes</div>
+                </div>
+
+                <div class="reflection-box">
+                    <h3>💭 Professional Development Journal</h3>
+                    
+                    <div class="quiz-question">
+                        <h4>1. Vocabulary Growth: List 5 new professional terms you can now use confidently in client conversations</h4>
+                        <ol>
+                            <li><input type="text" class="input-field" placeholder="Term 1" data-save="vocab1"></li>
+                            <li><input type="text" class="input-field" placeholder="Term 2" data-save="vocab2"></li>
+                            <li><input type="text" class="input-field" placeholder="Term 3" data-save="vocab3"></li>
+                            <li><input type="text" class="input-field" placeholder="Term 4" data-save="vocab4"></li>
+                            <li><input type="text" class="input-field" placeholder="Term 5" data-save="vocab5"></li>
+                        </ol>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>2. Critical Analysis: Which trend from the video challenges traditional eLearning standards the most? Why?</h4>
+                        <textarea class="input-field" rows="4" placeholder="Your analysis..." data-save="critical_trend"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>3. Professional Application: How will today's learning change your approach to instructional design projects?</h4>
+                        <textarea class="input-field" rows="4" placeholder="Your reflection..." data-save="professional_application"></textarea>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h4>4. Future Learning: What aspect of eLearning standards/trends do you need to research further?</h4>
+                        <textarea class="input-field" rows="3" placeholder="Your learning goals..." data-save="future_learning"></textarea>
+                    </div>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" onclick="previousTab()">← Previous: Communication Lab</button>
+                    <button class="nav-btn" onclick="nextTab()">Next: Assignments →</button>
+                </div>
+            </div>
+
+            <!-- TAB 6: ASSIGNMENTS -->
+            <div class="tab-content" id="assignments">
+                <div class="tab-header">
+                    <div class="tab-title">
+                        <div class="tab-icon">🏠</div>
+                        <h2>Homework Assignments</h2>
+                    </div>
+                    <div class="timer">📅 Due Next Class</div>
+                </div>
+
+                <div class="homework-section">
+                    <div class="homework-header">
+                        🏠 Homework for Next Lesson
+                    </div>
+
+                    <div class="activity-box">
+                        <h3>Assignment 1: Industry Investigation</h3>
+                        <p>Find and analyze 2 real-world examples:</p>
+                        <ul>
+                            <li>One company successfully implementing the standards discussed</li>
+                            <li>One organization pioneering the trends from the video</li>
+                        </ul>
+
+                        <div class="quiz-question">
+                            <h4>Company 1: Standards Implementation</h4>
+                            <input type="text" class="input-field" placeholder="Company name" data-save="company1_name">
+                            <textarea class="input-field" rows="6" placeholder="Professional analysis (150-200 words)" data-save="company1_analysis"></textarea>
+                        </div>
+
+                        <div class="quiz-question">
+                            <h4>Company 2: Trend Pioneer</h4>
+                            <input type="text" class="input-field" placeholder="Company name" data-save="company2_name">
+                            <textarea class="input-field" rows="6" placeholder="Professional analysis (150-200 words)" data-save="company2_analysis"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="activity-box">
+                        <h3>Assignment 2: Professional Glossary Expansion</h3>
+                        <p>Add these terms with industry-specific definitions:</p>
+                        
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Term</th>
+                                        <th>Definition</th>
+                                        <th>Context</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Learning Analytics Platform (LAP)</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="lap_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="lap_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="lap_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Granular Data</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="granular_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="granular_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="granular_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Third-party Integration</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="thirdparty_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="thirdparty_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="thirdparty_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Future-proofing</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="futureproof_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="futureproof_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="futureproof_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Adaptive Learning</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="adaptive_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="adaptive_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="adaptive_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Extended Reality (XR)</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="xr_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="xr_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="xr_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Work-based Learning</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="workbased_hw_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="workbased_hw_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="workbased_hw_example"></textarea></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Content Aggregation Model</strong></td>
+                                        <td><textarea class="input-field" rows="2" data-save="aggregation_def"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="aggregation_context"></textarea></td>
+                                        <td><textarea class="input-field" rows="2" data-save="aggregation_example"></textarea></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="activity-box">
+                        <h3>📚 Pre-Reading for Lesson 3: "User Research & Needs Analysis"</h3>
+                        <p><strong>Required reading:</strong> "Complete Guide to Learner Analysis for Instructional Designers" (will be provided)</p>
+                        
+                        <div class="notes-area">
+                            <textarea class="input-field" rows="4" placeholder="Key points from pre-reading..." data-save="prereading_notes"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-navigation">
+                    <button class="nav-btn" onclick="previousTab()">← Previous: Reflection</button>
+                    <button class="nav-btn" onclick="saveAndFinish()">💾 Save & Finish</button>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align: center; padding: 2rem; color: #6b7280; background: #f8fafc;">
+            <p>Professional English for Instructional Designers • Lesson 2 Workbook</p>
+            <p>Remember to save your work regularly! 💾</p>
+            <p style="margin-top: 1rem;">
+                <button onclick="exportData()" class="nav-btn" style="margin-right: 1rem;">📤 Export Answers</button>
+                <button onclick="window.print()" class="nav-btn">🖨️ Print Workbook</button>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Management
+        let currentTab = 0;
+        const tabs = ['homework', 'video', 'workshop', 'communication', 'reflection', 'assignments'];
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved tab
+            const savedTab = localStorage.getItem('currentTab');
+            if (savedTab && tabs.includes(savedTab)) {
+                currentTab = tabs.indexOf(savedTab);
+                switchToTab(currentTab);
+            }
+
+            // Auto-save functionality
+            setupAutoSave();
+            
+            // Load saved data
+            loadAllData();
+            
+            // Update progress
+            updateProgress();
+            updateCompletionStatus();
+        });
+
+        // Tab switching functions
+        function switchToTab(index) {
+            // Hide all tabs
+            tabContents.forEach(content => content.classList.remove('active'));
+            tabButtons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab
+            tabContents[index].classList.add('active');
+            tabButtons[index].classList.add('active');
+            
+            currentTab = index;
+            localStorage.setItem('currentTab', tabs[index]);
+            
+            updateProgress();
+            updateCompletionStatus();
+        }
+
+        // Navigation functions
+        function nextTab() {
+            if (currentTab < tabs.length - 1) {
+                switchToTab(currentTab + 1);
+            }
+        }
+
+        function previousTab() {
+            if (currentTab > 0) {
+                switchToTab(currentTab - 1);
+            }
+        }
+
+        // Tab button click handlers
+        tabButtons.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                switchToTab(index);
+            });
+        });
+
+        // Auto-save functionality
+        function setupAutoSave() {
+            const inputs = document.querySelectorAll('.input-field[data-save], input[type="radio"][data-save], input[type="checkbox"][data-save]');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    saveData(this.dataset.save, this.value);
+                });
+                
+                input.addEventListener('change', function() {
+                    if (this.type === 'radio') {
+                        saveData(this.dataset.save, this.value);
+                    } else if (this.type === 'checkbox') {
+                        saveData(this.dataset.save, this.checked);
+                    }
+                });
+            });
+        }
+
+        function saveData(key, value) {
+            localStorage.setItem(`lesson2_${key}`, value);
+            updateCompletionStatus();
+        }
+
+        function loadAllData() {
+            const inputs = document.querySelectorAll('.input-field[data-save], input[type="radio"][data-save], input[type="checkbox"][data-save]');
+            inputs.forEach(input => {
+                const savedValue = localStorage.getItem(`lesson2_${input.dataset.save}`);
+                if (savedValue !== null) {
+                    if (input.type === 'radio') {
+                        if (input.value === savedValue) {
+                            input.checked = true;
+                        }
+                    } else if (input.type === 'checkbox') {
+                        input.checked = savedValue === 'true';
+                    } else {
+                        input.value = savedValue;
+                    }
+                }
+            });
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const progress = ((currentTab + 1) / tabs.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function updateCompletionStatus() {
+            tabButtons.forEach((button, index) => {
+                const tabId = tabs[index];
+                const tabInputs = document.querySelectorAll(`#${tabId} .input-field[data-save], #${tabId} input[type="radio"][data-save], #${tabId} input[type="checkbox"][data-save]`);
+                
+                let completedInputs = 0;
+                tabInputs.forEach(input => {
+                    const savedValue = localStorage.getItem(`lesson2_${input.dataset.save}`);
+                    if (savedValue && savedValue.trim() !== '') {
+                        completedInputs++;
+                    }
+                });
+                
+                const completionRate = tabInputs.length > 0 ? completedInputs / tabInputs.length : 0;
+                
+                if (completionRate > 0.7) {
+                    button.classList.add('completed');
+                } else {
+                    button.classList.remove('completed');
+                }
+            });
+        }
+
+        // Export functionality
+        function exportData() {
+            const data = {};
+            const inputs = document.querySelectorAll('.input-field[data-save], input[type="radio"][data-save], input[type="checkbox"][data-save]');
+            
+            inputs.forEach(input => {
+                const key = input.dataset.save;
+                const savedValue = localStorage.getItem(`lesson2_${key}`);
+                if (savedValue !== null) {
+                    data[key] = savedValue;
+                }
+            });
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lesson2_answers.json';
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Your answers have been exported successfully!');
+        }
+
+        function saveAndFinish() {
+            updateCompletionStatus();
+            alert('🎉 Congratulations! You have completed Lesson 2.\n\nAll your work has been saved automatically.\n\nYou can now:\n• Export your answers using the button below\n• Print this workbook for your records\n• Close this tab when ready');
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        previousTab();
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        nextTab();
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        alert('💾 Auto-save is always active!');
+                        break;
+                }
+            }
+        });
+
+        // Session tracking
+        let sessionStartTime = Date.now();
+        
+        window.addEventListener('beforeunload', function() {
+            const sessionDuration = Math.round((Date.now() - sessionStartTime) / 1000);
+            localStorage.setItem('lesson2_sessionDuration', sessionDuration);
+        });
+
+        // Print optimization
+        window.addEventListener('beforeprint', function() {
+            // Show all tabs for printing
+            tabContents.forEach(content => {
+                content.style.display = 'block';
+                content.style.pageBreakAfter = 'always';
+            });
+        });
+
+        window.addEventListener('afterprint', function() {
+            // Restore tab visibility
+            tabContents.forEach((content, index) => {
+                content.style.display = '';
+                content.style.pageBreakAfter = '';
+                if (index !== currentTab) {
+                    content.classList.remove('active');
+                }
+            });
+            tabContents[currentTab].classList.add('active');
+        });
+    </script>
+</body>
+</html>
